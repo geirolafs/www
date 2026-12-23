@@ -5,6 +5,8 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Suspense } from "react";
+import { AnalyticsTracker } from "@/components/shell/analytics-tracker";
 import { CssStudio } from "@/components/shell/css-studio";
 import { GridOverlayToggle } from "@/components/shell/grid-overlay-toggle";
 import { siteConfig } from "@/lib/config/site";
@@ -181,6 +183,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <main className="flex flex-auto flex-col">{children}</main>
         <Analytics />
+        <Suspense>
+          <AnalyticsTracker />
+        </Suspense>
         <SpeedInsights />
         {/* shift+G, as in Figma. The columns load on the first press. */}
         <GridOverlayToggle />

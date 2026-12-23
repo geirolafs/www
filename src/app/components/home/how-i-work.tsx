@@ -31,6 +31,7 @@ export function HowIWork() {
       id="how-i-work-heading"
       label={howIWorkContent.label}
       reveal="section"
+      track="how-i-work"
     >
       <div className="lg:col-span-6 lg:col-start-3">
         {howIWorkContent.paragraphs.map((paragraph, index) => (

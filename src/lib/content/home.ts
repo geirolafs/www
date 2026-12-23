@@ -95,6 +95,8 @@ type DescriptionSegment =
 export type Description = string | readonly DescriptionSegment[];
 
 export interface Entry {
+  /** Selected projects only: a permanent id for analytics. Never rename one. */
+  projectId?: string;
   year: YearRange;
   title: string;
   /**
@@ -119,6 +121,7 @@ export const selectedWorkContent: WorkSectionContent = {
   entries: [
     {
       year: { display: "2026 ▸", accessible: "2026 to present" },
+      projectId: "magni",
       title: "Magni",
       subtitle: "industrial IoT platform, a Héðinn company",
       description: [
@@ -137,6 +140,7 @@ export const selectedWorkContent: WorkSectionContent = {
     },
     {
       year: { display: "2026 ▸", accessible: "2026 to present" },
+      projectId: "skiptingar",
       title: "Skipt-ing-ar",
       accessibleTitle: "Skiptingar",
       subtitle: "open-source package for Icelandic typesetting",
@@ -156,6 +160,7 @@ export const selectedWorkContent: WorkSectionContent = {
     },
     {
       year: { display: "2025 ▸", accessible: "2025 to present" },
+      projectId: "gangverk",
       title: "Gangverk",
       subtitle: "digital product studio, Reykjavík and New York",
       description: [
@@ -177,12 +182,14 @@ export const selectedWorkContent: WorkSectionContent = {
       // recent one — `2011 ▸ 23` implied one continuous run and put a 2011 in
       // the middle of the column; the earlier stint lives in the description.
       year: { display: "2021 ▸ 23", accessible: "2021 to 2023" },
+      projectId: "iceland-symphony-orchestra",
       title: "Iceland Symphony Orchestra",
       description:
         "Designer and art director 2011 – 2014, creative director 2021 – 2023. Seasonal visual identities, concert marketing and campaigns across a decade of programming.",
     },
     {
       year: { display: "2019 ▸ 23", accessible: "2019 to 2023" },
+      projectId: "landsbankinn",
       title: "Landsbankinn",
       subtitle: "one of Iceland’s largest banks",
       description:
@@ -190,6 +197,7 @@ export const selectedWorkContent: WorkSectionContent = {
     },
     {
       year: { display: "2015 ▸ 22", accessible: "2015 to 2022" },
+      projectId: "sjova",
       title: "Sjóvá",
       subtitle: "among the three largest Icelandic insurers",
       description:
@@ -197,6 +205,7 @@ export const selectedWorkContent: WorkSectionContent = {
     },
     {
       year: { display: "2014 ▸ 20", accessible: "2014 to 2020" },
+      projectId: "landsvirkjun",
       title: "Landsvirkjun",
       subtitle: "Iceland’s national power company",
       description:

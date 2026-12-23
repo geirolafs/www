@@ -1,6 +1,6 @@
 "use client";
 
-import posthog from "posthog-js";
+import { capture } from "@/lib/analytics/events";
 import { errorContent } from "@/lib/content";
 
 type ErrorContentProps = {
@@ -9,7 +9,7 @@ type ErrorContentProps = {
 
 export function ErrorContent({ reset }: ErrorContentProps) {
   const handleReset = () => {
-    posthog.capture("error_retry_clicked");
+    capture("error_retry_clicked", {});
     reset();
   };
 

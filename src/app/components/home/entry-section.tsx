@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { EntryRow } from "@/app/components/home/entry-row";
 import { SectionWrapper } from "@/app/components/home/section-wrapper";
+import type { SectionId } from "@/lib/analytics/attributes";
 import {
   type AwardsSectionContent,
   awardsContent,
@@ -16,14 +17,16 @@ import {
 function EntrySection({
   id,
   content,
+  track,
   listClassName = "gap-group lg:gap-y-xl",
 }: {
   id: string;
   content: AwardsSectionContent | ExperienceSectionContent | typeof selectedWorkContent;
+  track: SectionId;
   listClassName?: string;
 }) {
   return (
-    <SectionWrapper id={id} label={content.label} reveal="items">
+    <SectionWrapper id={id} label={content.label} reveal="items" track={track}>
       <ul
         className={`flex flex-col lg:col-span-8 lg:grid lg:grid-cols-subgrid lg:gap-x-md ${listClassName}`}
         style={{ "--entry-year-gap": "var(--spacing-xs)" } as CSSProperties}
@@ -42,14 +45,21 @@ export function SelectedWork() {
       content={selectedWorkContent}
       id="selected-work-heading"
       listClassName="gap-project"
+      track="selected-projects"
     />
   );
 }
 
 export function Experience() {
-  return <EntrySection content={experienceContent} id="experience-heading" />;
+  return (
+    <EntrySection
+      content={experienceContent}
+      id="experience-heading"
+      track="experience"
+    />
+  );
 }
 
 export function Awards() {
-  return <EntrySection content={awardsContent} id="awards-heading" />;
+  return <EntrySection content={awardsContent} id="awards-heading" track="awards" />;
 }

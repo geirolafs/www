@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { ContactFooter, HeaderBar, RevealObserver } from "@/app/components/home";
 import { StripePage } from "@/app/components/shell/stripe-page";
 import { CustomMDX } from "@/components/blog/mdx";
-import { PostViewTracker } from "@/components/blog/post-view-tracker";
 import { NotesPosts } from "@/components/blog/posts";
 import { RelativeDate } from "@/components/blog/relative-date";
 import { SectionWrapper } from "@/components/home/section-wrapper";
+import { trackArticle } from "@/lib/analytics/attributes";
 import { getNotesPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/config/site";
 import { notesContent } from "@/lib/content";
@@ -83,11 +83,6 @@ export default async function ({ params }: { params: Promise<{ slug: string }> }
 
   return (
     <StripePage>
-      <PostViewTracker
-        slug={post.slug}
-        title={post.metadata.title}
-        readingTime={readingTime}
-      />
       <RevealObserver />
       <HeaderBar />
       <script
@@ -180,7 +175,10 @@ export default async function ({ params }: { params: Promise<{ slug: string }> }
             ) : null}
           </p>
 
-          <article className="lg:col-span-6 lg:col-start-6">
+          <article
+            className="lg:col-span-6 lg:col-start-6"
+            {...trackArticle(post.slug, post.metadata.title)}
+          >
             <CustomMDX source={post.content} />
           </article>
         </SectionWrapper>

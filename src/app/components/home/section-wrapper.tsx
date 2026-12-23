@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from "react";
 import { SectionLabel } from "@/app/components/home/section-label";
+import { type SectionId, trackSection } from "@/lib/analytics/attributes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,6 +36,8 @@ type SectionWrapperProps = {
    * `RevealObserver`'s file comment for why).
    */
   reveal?: "section" | "items";
+  /** Reports the band to analytics as seen under this id. See ANALYTICS.md. */
+  track?: SectionId;
   children: ReactNode;
 };
 
@@ -44,6 +47,7 @@ export function SectionWrapper({
   gapVariant = "default",
   className,
   reveal,
+  track,
   children,
 }: SectionWrapperProps) {
   const Tag: ElementType = label ? "section" : "div";
@@ -53,6 +57,7 @@ export function SectionWrapper({
       aria-labelledby={label ? id : undefined}
       className={cn("page-grid", GAP_CLASS[gapVariant], label && "gap-y-md", className)}
       data-reveal={reveal}
+      {...(track && trackSection(track))}
     >
       {label ? (
         <SectionLabel id={id} revealItem={reveal === "items"}>

@@ -1,4 +1,5 @@
-import { ContactLink } from "@/app/components/home/contact-link";
+import { TextLink } from "@/app/components/home/text-link";
+import { trackSection } from "@/lib/analytics/attributes";
 import { contactFooterContent } from "@/lib/content/home";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ export function ContactFooter() {
     <footer
       className="page-grid mt-footergap gap-y-group pb-footerpad font-regular text-foreground text-link lg:gap-y-footerrow"
       data-reveal="items"
+      {...trackSection("contact-footer")}
     >
       <div className="grid grid-cols-subgrid content-start gap-y-xl lg:col-span-10 lg:col-start-2">
         <div className="col-span-full lg:col-span-2" data-reveal-item>
@@ -33,14 +35,14 @@ export function ContactFooter() {
           <ul className={cn("col-span-full", group.columns)} key={group.id}>
             {group.links.map(link => (
               <li data-reveal-item key={link.href}>
-                <ContactLink
+                <TextLink
                   className="text-foreground"
                   external={link.external}
                   href={link.href}
-                  label={link.label}
-                  location="footer"
                   underline="hover"
-                />
+                >
+                  {link.label}
+                </TextLink>
               </li>
             ))}
           </ul>

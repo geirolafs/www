@@ -25,6 +25,7 @@ All exit 0, or it isn't finished. Say so plainly if they don't.
 | The grid                 | `@utility page-grid` in `src/app/globals.css` |
 | Font and weights         | `src/app/styles/fonts.ts`                     |
 | Every string on the site | `src/lib/content/`                            |
+| Analytics events         | `src/lib/analytics/`, see `ANALYTICS.md`      |
 
 ## Always
 

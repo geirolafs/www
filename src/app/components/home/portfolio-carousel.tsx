@@ -10,7 +10,7 @@ import { SectionWrapper } from "@/app/components/home/section-wrapper";
  */
 export function PortfolioCarousel() {
   return (
-    <SectionWrapper>
+    <SectionWrapper track="portfolio-carousel">
       <CarouselStrip />
     </SectionWrapper>
   );

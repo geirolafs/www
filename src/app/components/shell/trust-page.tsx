@@ -33,7 +33,10 @@ export function TrustPage({ content }: { content: TrustPageContent }) {
       </SectionWrapper>
       <div className="relative mt-section">
         <SectionWrapper gapVariant="none">
-          <div className="flex flex-col gap-md lg:col-span-6 lg:col-start-6">
+          <div
+            className="flex flex-col gap-md lg:col-span-6 lg:col-start-6"
+            data-track-source={`${content.slug}-page`}
+          >
             {content.paragraphs.map(paragraph => (
               <p
                 className="text-pretty font-book text-foreground text-prose"

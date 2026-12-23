@@ -11,7 +11,7 @@ export function Introduction() {
     // No top gap of its own: it is the first band inside the stripe wrapper,
     // and that wrapper carries the rhythm so the stripe starts level with this
     // text rather than one section gap above it.
-    <SectionWrapper gapVariant="none">
+    <SectionWrapper gapVariant="none" track="introduction">
       <div className="lg:col-span-6 lg:col-start-6">
         {introductionContent.paragraphs.map((paragraph, index) => (
           <p

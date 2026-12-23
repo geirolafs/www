@@ -34,13 +34,6 @@ type TextLinkProps = {
    * `arch` takes off and lands on the baseline.
    */
   flight?: "arch" | "loop";
-  /**
-   * Only ever supplied by a client component — this file carries no
-   * `"use client"` of its own so that server trees keep rendering it on the
-   * server. Passing a handler is what pulls it across the boundary, and only
-   * for that consumer.
-   */
-  onClick?: () => void;
 };
 
 /**
@@ -194,7 +187,6 @@ export function TextLink({
   animateUnderline = true,
   arrow = "reveal",
   flight = "loop",
-  onClick,
 }: TextLinkProps) {
   const anchorClasses = cn("group", className);
   const isMail = href.startsWith("mailto:");
@@ -249,7 +241,6 @@ export function TextLink({
       <a
         className={anchorClasses}
         href={href}
-        onClick={onClick}
         rel={external ? "noopener noreferrer" : undefined}
         target={external ? "_blank" : undefined}
       >
@@ -259,7 +250,7 @@ export function TextLink({
   }
 
   return (
-    <Link className={anchorClasses} href={href} onClick={onClick}>
+    <Link className={anchorClasses} href={href}>
       {content}
     </Link>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { ContactLink } from "@/app/components/home/contact-link";
+import { TextLink } from "@/app/components/home/text-link";
 import { formatNextMonth } from "@/lib/availability";
 import { availabilityContent } from "@/lib/content/home";
 import { useMinuteTick } from "@/lib/hooks/use-minute-tick";
@@ -32,10 +32,9 @@ type Props = {
  *
  * Split from the band that wraps it so `SectionWrapper` — and the page grid
  * logic it carries — stays on the server. This leaf is the only part that has
- * to ship as client code, the same split `contact-link` makes in the footer.
+ * to ship as client code.
  *
- * The email is a `ContactLink`, so it reports to PostHog like every other
- * contact link on the page — tagged `intro` to keep it apart from the
+ * `data-track-source` tells a click on this address apart from one on the
  * identical address in the footer.
  */
 export function AvailabilityLine({ className }: Props) {
@@ -44,15 +43,15 @@ export function AvailabilityLine({ className }: Props) {
   const { lead, email } = availabilityContent;
 
   return (
-    <p className={className} style={{ visibility: now ? undefined : "hidden" }}>
+    <p
+      className={className}
+      data-track-source="availability"
+      style={{ visibility: now ? undefined : "hidden" }}
+    >
       {`${lead} ${month}. `}
-      <ContactLink
-        className="text-foreground"
-        href={`mailto:${email}`}
-        label={email}
-        location="intro"
-        underline="hover"
-      />
+      <TextLink className="text-foreground" href={`mailto:${email}`} underline="hover">
+        {email}
+      </TextLink>
     </p>
   );
 }

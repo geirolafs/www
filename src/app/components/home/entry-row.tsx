@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { TextLink } from "@/app/components/home/text-link";
+import { trackProject } from "@/lib/analytics/attributes";
 import type { Description, Entry } from "@/lib/content/home";
 
 function DescriptionText({ description }: { description: Description }) {
@@ -37,6 +38,7 @@ function DescriptionText({ description }: { description: Description }) {
  * in `globals.css` — and has no bearing on layout.
  */
 export function EntryRow({
+  projectId,
   year,
   title,
   accessibleTitle,
@@ -59,6 +61,7 @@ export function EntryRow({
       className="grid grid-cols-1 gap-[var(--entry-year-gap,var(--spacing-sm))] lg:col-span-8 lg:grid lg:grid-cols-subgrid lg:items-baseline lg:gap-x-md lg:gap-y-0"
       data-reveal-item
       style={{ "--index": index } as CSSProperties}
+      {...(projectId && trackProject(projectId, accessibleTitle ?? title))}
     >
       {/* The year's box is 22 in the mobile frame against a 20 line — that
           extra 2 lands once per entry, and there are 17 of them.
